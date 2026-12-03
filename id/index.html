@@ -452,7 +452,7 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
       <p class="quote">Turun dari pesawat, langsung naik mobil.</p>
       <ul class="assure">
         <li>Driver menunggu di area kedatangan dengan papan bertuliskan nama Anda. Waktu tunggu gratis</li>
-        <li>Kami memantau penerbangan Anda, jadi jadwal jemput menyesuaikan jika pesawat terlambat</li>
+        <li>Kami memantau penerbangan Anda. Jika pesawat terlambat, driver tetap menunggu tanpa biaya tambahan</li>
         <li>Driver lokal yang berbahasa Inggris, siap untuk penerbangan pagi buta maupun larut malam</li>
         <li>Harga tetap per mobil, tanpa biaya tersembunyi. Bayar saat tiba, tanpa uang muka, pembatalan gratis hingga 24 jam sebelumnya</li>
       </ul>
@@ -612,7 +612,7 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
 </div>
 
 
-<section class="tr" id="how"><div class="wrap">
+<section class="tr" id="hreviews" hidden><div class="wrap"> <h2>Kata tamu kami</h2> <div class="rsum"><b id="hAvg"></b><span><span class="stars-d" id="hStars" aria-hidden="true"></span><br><span id="hCount"></span></span></div> <div class="rgrid" id="hGrid"></div> <p id="hMore" hidden style="margin-top:22px"><a href="/reviews/"><b>Baca semua ulasan</b></a></p> </div></section> <section class="tr" id="how"><div class="wrap">
 <h2>Dari form sampai mobil dalam tiga langkah</h2>
 <p class="sub">Tanpa aplikasi, tanpa akun, dan tanpa pembayaran untuk memesan.</p>
 <div class="g3">
@@ -627,15 +627,15 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
 <div class="it"><b>Harga tetap per mobil</b><p>Harga yang Anda lihat adalah harga yang Anda bayar. Tanpa argo, tanpa biaya tambahan di tempat.</p></div>
 <div class="it"><b>Bayar saat tiba</b><p>Tanpa uang muka dan tanpa kartu kredit. Bayar ke driver tunai (IDR) atau transfer bank.</p></div>
 <div class="it"><b>Pembatalan gratis</b><p>Ubah atau batalkan hingga 24 jam sebelum penjemputan. Cukup kirim pesan ke WhatsApp kami.</p></div>
-<div class="it"><b>Pemantauan penerbangan</b><p>Berikan nomor penerbangan Anda. Jika pesawat terlambat, kami menyesuaikan jam jemput tanpa biaya tambahan.</p></div>
-<div class="it"><b>Dikonfirmasi oleh orang sungguhan</b><p>Setiap pesanan kami konfirmasi langsung lewat WhatsApp sebelum perjalanan Anda.</p></div>
+<div class="it"><b>Pemantauan penerbangan</b><p>Berikan nomor penerbangan Anda. Jika pesawat terlambat, driver tetap menunggu Anda, tanpa biaya tambahan.</p></div>
+<div class="it"><b>Dikonfirmasi oleh orang sungguhan</b><p>Setiap pesanan kami konfirmasi langsung lewat WhatsApp, dan Anda menerima email konfirmasi setelah pesanan dikonfirmasi.</p></div>
 <div class="it"><b>Mobil privat, driver khusus untuk Anda</b><p>Bukan shuttle bersama dan tidak berhenti menjemput tamu lain. Tur kami juga privat.</p></div>
 </div></div></section>
 <section class="tr" id="faqh"><div class="wrap">
 <h2>Perlu diketahui</h2>
 <p class="sub">Jawaban singkat sebelum Anda memesan.</p>
 <details><summary>Di mana saya bertemu driver?</summary><p>Di area kedatangan Bandara Internasional Lombok. Driver membawa papan bertuliskan nama Anda, dan kami mengirim nama serta kontak driver lewat WhatsApp sebelum penjemputan.</p></details>
-<details><summary>Bagaimana jika pesawat saya terlambat?</summary><p>Berikan nomor penerbangan Anda. Kami memantau jadwalnya dan menyesuaikan jam jemput tanpa biaya tambahan. Penjemputan di bandara termasuk waktu tunggu gratis.</p></details>
+<details><summary>Bagaimana jika pesawat saya terlambat?</summary><p>Berikan nomor penerbangan Anda. Kami memantau jadwalnya dan driver tetap menunggu Anda tanpa biaya tambahan. Penjemputan di bandara termasuk waktu tunggu gratis.</p></details>
 <details><summary>Apakah saya harus membayar untuk memesan?</summary><p>Tidak. Tanpa uang muka dan tanpa kartu. Anda membayar saat tiba di tujuan.</p></details>
 <details><summary>Mobil apa yang akan saya dapat?</summary><p>MPV yang nyaman untuk maksimal 4 penumpang, atau minibus untuk 5 sampai 10 penumpang. Kendaraan dan driver Anda kami konfirmasi lewat WhatsApp.</p></details>
 <p class="more"><a href="/id/faq/">Semua pertanyaan</a> · <a href="/id/tentang-kami/">Tentang kami</a> · <a href="/find-us/">Lokasi kantor kami</a> · <a href="/tours/">Tur harian privat</a></p>
@@ -1202,7 +1202,30 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
   /* Guest reviews: only the ones you set to "Published" in the Reviews tab are ever returned */
   function stars(n){ var o = ""; for(var i = 1; i <= 5; i++) o += i <= n ? "★" : "☆"; return o; }
   function renderReviews(d){
-    if(d && d.reviews && d.reviews.length){ var nr = document.getElementById("navRev"); if(nr) nr.hidden = false; }
+    if(d && d.reviews && d.reviews.length){ var nr = document.getElementById("navRev"); if(nr) nr.hidden = false;
+      try {
+        $("hAvg").textContent = Number(d.avg).toFixed(1);
+        $("hStars").textContent = stars(Math.round(d.avg));
+        $("hCount").textContent = "Berdasarkan " + d.count + " ulasan tamu";
+        var g = $("hGrid"); g.textContent = "";
+        d.reviews.slice(0, 3).forEach(function(r){
+          var c = document.createElement("div"); c.className = "rcard";
+          var st = document.createElement("div"); st.className = "stars-d"; st.setAttribute("role","img"); st.setAttribute("aria-label", r.rating + " dari 5"); st.textContent = stars(r.rating); c.appendChild(st);
+          if(r.text){ var p = document.createElement("p"); p.className = "tx"; p.textContent = r.text; c.appendChild(p); }
+          var by = document.createElement("div"); by.className = "by";
+          var nm = document.createElement("b"); nm.textContent = r.name; by.appendChild(nm);
+          var when = "";
+          if(/^\d{4}-\d{2}-\d{2}$/.test(r.date || "")) when = new Date(r.date + "T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+          by.appendChild(document.createTextNode(["", r.route, when].filter(function(x, i){ return i === 0 ? true : x; }).join(" \u00b7 ")));
+          c.appendChild(by);
+          if(r.reply){ var rp = document.createElement("div"); rp.className = "rreply"; var rb = document.createElement("b"); rb.textContent = "Balasan dari Lombok Pick-Up: "; rp.appendChild(rb); rp.appendChild(document.createTextNode(r.reply)); c.appendChild(rp); }
+          g.appendChild(c);
+        });
+        if(d.reviews.length > 3) $("hMore").hidden = false;
+        $("hreviews").hidden = false;
+        var how = $("how"); if(how) how.hidden = true;
+      } catch(e2){}
+    }
   }
   if(BOOKING_ENDPOINT && window.fetch){
     try { fetch(BOOKING_ENDPOINT + "?action=reviews").then(function(r){ return r.json(); }).then(renderReviews).catch(function(){}); } catch(err){}

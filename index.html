@@ -452,7 +452,7 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
       <p class="quote">Step off the plane. Step into your car.</p>
       <ul class="assure">
         <li>Your driver waits at arrivals with a sign carrying your name. Free waiting time included</li>
-        <li>We track your flight, so your pickup adjusts if you are delayed</li>
+        <li>We track your flight. If you are delayed, your driver keeps waiting, at no extra cost</li>
         <li>English-speaking local drivers, ready for early and late flights</li>
         <li>Fixed prices per car, no hidden fees. Pay on arrival, no deposit, free cancellation up to 24 hours before</li>
       </ul>
@@ -612,7 +612,7 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
 </div>
 
 
-<section class="tr" id="how"><div class="wrap">
+<section class="tr" id="hreviews" hidden><div class="wrap"> <h2>What our guests say</h2> <div class="rsum"><b id="hAvg"></b><span><span class="stars-d" id="hStars" aria-hidden="true"></span><br><span id="hCount"></span></span></div> <div class="rgrid" id="hGrid"></div> <p id="hMore" hidden style="margin-top:22px"><a href="/reviews/"><b>Read all reviews</b></a></p> </div></section> <section class="tr" id="how"><div class="wrap">
 <h2>From form to car in three steps</h2>
 <p class="sub">No app, no account and no payment to book.</p>
 <div class="g3">
@@ -627,15 +627,15 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
 <div class="it"><b>Fixed price per car</b><p>The price you see is the price you pay. No meter, no extras at the curb.</p></div>
 <div class="it"><b>Pay on arrival</b><p>No deposit and no credit card. Pay your driver in cash (IDR) or by bank transfer.</p></div>
 <div class="it"><b>Free cancellation</b><p>Change or cancel up to 24 hours before pickup. Just message us on WhatsApp.</p></div>
-<div class="it"><b>Flight tracking</b><p>Give us your flight number. If you are delayed, we adjust your pickup at no extra cost.</p></div>
-<div class="it"><b>A real person confirms</b><p>Every booking is confirmed personally on WhatsApp before your trip.</p></div>
+<div class="it"><b>Flight tracking</b><p>Give us your flight number. If you are delayed, your driver keeps waiting for you, at no extra cost.</p></div>
+<div class="it"><b>A real person confirms</b><p>Every booking is confirmed personally on WhatsApp, and you get a confirmation email once it is confirmed.</p></div>
 <div class="it"><b>Private car, your own driver</b><p>No shared shuttle and no stops for other guests. Tours are private too.</p></div>
 </div></div></section>
 <section class="tr" id="faqh"><div class="wrap">
 <h2>Good to know</h2>
 <p class="sub">Quick answers before you book.</p>
 <details><summary>Where do I meet my driver?</summary><p>In the arrivals area at Lombok International Airport. Your driver holds a sign with your name, and we send you the driver’s name and contact on WhatsApp before pickup.</p></details>
-<details><summary>What if my flight is late?</summary><p>Give us your flight number. We track the schedule and adjust your pickup at no extra cost. Airport pickups include free waiting time.</p></details>
+<details><summary>What if my flight is late?</summary><p>Give us your flight number. We track the schedule and your driver keeps waiting for you, at no extra cost. Airport pickups include free waiting time.</p></details>
 <details><summary>Do I pay anything to book?</summary><p>No. There is no deposit and no card needed. You pay when you arrive at your destination.</p></details>
 <details><summary>Which car will I get?</summary><p>A comfortable MPV for up to 4 passengers, or a minibus for 5 to 10. We confirm your vehicle and driver on WhatsApp.</p></details>
 <p class="more"><a href="/faq/">All questions</a> · <a href="/about/">About us</a> · <a href="/find-us/">Find our office</a> · <a href="/tours/">Private day tours</a></p>
@@ -1202,7 +1202,30 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
   /* Guest reviews: only the ones you set to "Published" in the Reviews tab are ever returned */
   function stars(n){ var o = ""; for(var i = 1; i <= 5; i++) o += i <= n ? "★" : "☆"; return o; }
   function renderReviews(d){
-    if(d && d.reviews && d.reviews.length){ var nr = document.getElementById("navRev"); if(nr) nr.hidden = false; }
+    if(d && d.reviews && d.reviews.length){ var nr = document.getElementById("navRev"); if(nr) nr.hidden = false;
+      try {
+        $("hAvg").textContent = Number(d.avg).toFixed(1);
+        $("hStars").textContent = stars(Math.round(d.avg));
+        $("hCount").textContent = "Based on " + d.count + (d.count === 1 ? " guest review" : " guest reviews");
+        var g = $("hGrid"); g.textContent = "";
+        d.reviews.slice(0, 3).forEach(function(r){
+          var c = document.createElement("div"); c.className = "rcard";
+          var st = document.createElement("div"); st.className = "stars-d"; st.setAttribute("role","img"); st.setAttribute("aria-label", r.rating + " out of 5"); st.textContent = stars(r.rating); c.appendChild(st);
+          if(r.text){ var p = document.createElement("p"); p.className = "tx"; p.textContent = r.text; c.appendChild(p); }
+          var by = document.createElement("div"); by.className = "by";
+          var nm = document.createElement("b"); nm.textContent = r.name; by.appendChild(nm);
+          var when = "";
+          if(/^\d{4}-\d{2}-\d{2}$/.test(r.date || "")) when = new Date(r.date + "T00:00:00").toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+          by.appendChild(document.createTextNode(["", r.route, when].filter(function(x, i){ return i === 0 ? true : x; }).join(" \u00b7 ")));
+          c.appendChild(by);
+          if(r.reply){ var rp = document.createElement("div"); rp.className = "rreply"; var rb = document.createElement("b"); rb.textContent = "Reply from Lombok Pick-Up: "; rp.appendChild(rb); rp.appendChild(document.createTextNode(r.reply)); c.appendChild(rp); }
+          g.appendChild(c);
+        });
+        if(d.reviews.length > 3) $("hMore").hidden = false;
+        $("hreviews").hidden = false;
+        var how = $("how"); if(how) how.hidden = true;
+      } catch(e2){}
+    }
   }
   if(BOOKING_ENDPOINT && window.fetch){
     try { fetch(BOOKING_ENDPOINT + "?action=reviews").then(function(r){ return r.json(); }).then(renderReviews).catch(function(){}); } catch(err){}
