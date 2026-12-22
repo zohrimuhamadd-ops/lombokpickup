@@ -98,7 +98,7 @@ button.send,.btn{background:linear-gradient(135deg,var(--blue),var(--blue2))!imp
         <input id="name" type="text" maxlength="60" autocomplete="given-name">
         <p class="small">We suggest a first name and initial. We never show your email or phone number.</p>
       </div>
-      <div class="hp" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input id="hpf" name="hpf" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></label></div>
       <label class="consent"><input type="checkbox" id="consent"><span>I agree that Lombok Pick-Up may publish my review and name on lombokpickup.com.</span></label>
       <p class="err" id="err" role="alert" hidden></p>
       <button type="submit" id="go">Send my review</button>
@@ -142,7 +142,7 @@ button.send,.btn{background:linear-gradient(135deg,var(--blue),var(--blue2))!imp
     var btn = $("go"); btn.disabled = true; btn.textContent = "Sending…";
     var ctl = window.AbortController ? new AbortController() : null, t = ctl ? setTimeout(function(){ ctl.abort(); }, 20000) : null;
     fetch(EP, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, signal: ctl ? ctl.signal : undefined,
-      body: JSON.stringify({type:"review", ref:R, k:K, rating:Number(rating), name:$("name").value, text:$("text").value, consent:true, website:$("website").value})})
+      body: JSON.stringify({type:"review", ref:R, k:K, rating:Number(rating), name:$("name").value, text:$("text").value, consent:true, website:$("hpf").value})})
       .then(function(r){ return r.json(); })
       .then(function(d){
         if(d && d.ok){ show("done"); window.scrollTo(0,0); return; }
