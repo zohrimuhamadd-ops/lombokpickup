@@ -623,12 +623,13 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
   function setDate(v){ $("tbkD").value=v; var l=$("tbkDl"); if(v){var p=v.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]); l.textContent=DAY[d.getDay()]+", "+d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();} else l.textContent="Pick a date"; $("tbkDb").classList.toggle("set",!!v); }
   function setTime(v){ $("tbkTm").value=v; $("tbkTx").value=v; var r=cur&&cur.time||""; $("tbkTn").textContent=r?"Type your time, e.g. 0800. Suggested start: "+r+".":"Type your time, e.g. 0800."; }
   function closePk(){ $("tbkDp").hidden=true; $("tbkDb").setAttribute("aria-expanded","false"); }
+  function closed(v){return !!(cur&&cur.pp&&v>="2027-01-01"&&v<="2027-03-31");}
   function drawCal(){
     var p=$("tbkDp"), t=todayIso(), cm=new Date(); var first=new Date(calY,calM,1), lead=(first.getDay()+6)%7, days=new Date(calY,calM+1,0).getDate(), sel=$("tbkD").value;
     var h='<div class="cal-h"><button type="button" data-cal="-1" aria-label="Previous month"'+((calY<cm.getFullYear()||(calY===cm.getFullYear()&&calM<=cm.getMonth()))?" disabled":"")+'>&lsaquo;</button><b>'+MONL[calM]+" "+calY+'</b><button type="button" data-cal="1" aria-label="Next month">&rsaquo;</button></div><div class="cal-g">';
     ["Mo","Tu","We","Th","Fr","Sa","Su"].forEach(function(w){h+="<span>"+w+"</span>";});
     for(var i=0;i<lead;i++) h+="<span></span>";
-    for(var d=1;d<=days;d++){var v=iso(calY,calM,d); h+='<button type="button" data-d="'+v+'"'+(v<t?" disabled":"")+(v===sel?' class="sel"':v===t?' class="today"':"")+">"+d+"</button>";}
+    for(var d=1;d<=days;d++){var v=iso(calY,calM,d); h+='<button type="button" data-d="'+v+'"'+((v<t||closed(v))?" disabled":"")+(v===sel?' class="sel"':v===t?' class="today"':"")+">"+d+"</button>";}
     p.innerHTML=h+"</div>";
   }
   function loadPlaces(){
@@ -670,7 +671,7 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
     cur=T.filter(function(t){return t.slug===slug;})[0]; if(!cur) return;
     $("tbkT").textContent="Book: "+cur.name; $("tbkS").textContent="Private tour. Choose your date and tell us where to pick you up.";
     setN(cur.car?2:Math.min(2,cur.max));
-    $("tbkS").textContent=cur.pp?"Mount Rinjani trek. Choose shared or private, your route and your start date.":"Private tour. Choose your date and tell us where to pick you up.";
+    $("tbkS").textContent=cur.pp?"Mount Rinjani trek. Choose shared or private, your route and your start date. Rinjani is closed from 1 Jan to 31 Mar 2027, so the first available date is 1 April 2027.":"Private tour. Choose your date and tell us where to pick you up.";
     document.querySelector("#tbk .tnote").textContent=cur.pp?"No payment needed to send a request. We confirm availability, the schedule and payment details with you on WhatsApp.":"Private tour: you choose the pick-up time. No payment needed to send a request. Free cancellation up to 24 hours before the tour. We confirm availability and the final details on WhatsApp. You pay your driver on the day.";
     var ob=$("tbkOptBox"); ob.innerHTML=""; ob.hidden=true;
     function add(id,txt){ob.hidden=false;var l=document.createElement("label");l.style.cssText="display:flex;gap:10px;align-items:center;font-weight:500;margin:4px 0;cursor:pointer";var c=document.createElement("input");c.type="checkbox";c.id=id;c.style.cssText="width:18px;height:18px";c.addEventListener("change",refresh);l.appendChild(c);l.appendChild(document.createTextNode(" "+txt));ob.appendChild(l);}
@@ -693,7 +694,7 @@ header.sm{background:rgba(8,27,54,.94)!important;backdrop-filter:blur(14px)!impo
     initTourUi(); $("tbkX").addEventListener("click",function(){$("tbk").close();}); $("tbkC").addEventListener("click",function(){$("tbk").close();});
     $("tbkForm").addEventListener("submit",function(e){
       e.preventDefault(); var v=function(i){return $(i).value.trim();};
-      if(!v("tbkD")) return err("Please choose the tour date.");
+      if(!v("tbkD")) return err("Please choose the tour date."); if(closed(v("tbkD"))) return err("Rinjani is closed to hikers from 1 January to 31 March 2027. Please choose a date from 1 April 2027.");
       if(!v("tbkTm")) return err("Please add your pick-up time.");
       if(!v("tbkP")) return err("Please tell us your hotel or pick-up place.");
       if(!v("tbkNm")) return err("Please add your name.");
