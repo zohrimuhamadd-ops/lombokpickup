@@ -12,7 +12,7 @@ Service area: all of Lombok, including Lombok International Airport (LOP), Kuta,
 - Guests fill in the booking form or message on WhatsApp. The owner confirms the car, driver and exact price on WhatsApp before pickup.
 - Price is per car, not per person, one way. Driver and fuel are included. Return trips cost twice the one-way price.
 - Cars: private MPV for 1 to 4 passengers, minibus for 5 to 10 passengers. For more than 10 passengers two cars are arranged.
-- Payment: nothing is paid upfront. Guests pay in Indonesian rupiah on arrival, by cash or bank transfer.
+- Payment: for airport transfers and day tours nothing is paid upfront. Rinjani treks and the whale shark trip require full payment to confirm the booking. Guests pay in Indonesian rupiah on arrival, by cash or bank transfer.
 - Cancellation: free up to 24 hours before pickup.
 - Flight tracking: the driver waits at arrivals with a name sign and keeps waiting if the flight is delayed, at no extra cost.
 - Surfboards travel on the car roof at no extra charge.
@@ -34,6 +34,7 @@ Full price list: https://www.lombokpickup.com/prices/
 - [Rinjani trekking 2 days 1 night](https://www.lombokpickup.com/tours/rinjani-trekking-2d1n/)
 - [Rinjani trekking 3 days 2 nights](https://www.lombokpickup.com/tours/rinjani-trekking-3d2n/)
 - [Rinjani trekking 4 days 3 nights](https://www.lombokpickup.com/tours/rinjani-trekking-4d3n/)
+- [Whale shark and Moyo Island from Lombok 4 days 3 nights](https://www.lombokpickup.com/tours/whale-shark-moyo-from-lombok/)
 - [Rinjani trek transfer from the airport](https://www.lombokpickup.com/rinjani-trek-transfer/)
 - [FAQ](https://www.lombokpickup.com/faq/)
 - [About us](https://www.lombokpickup.com/about/)
@@ -51,4 +52,14 @@ Full price list: https://www.lombokpickup.com/prices/
 - Not included: flights, hotel nights, personal expenses, tips, and travel insurance (can be arranged for IDR 290,000 per person).
 - Routes: 2 days 1 night is the Sembalun summit, or the Sembalun or Senaru crater rim only. 3 days 2 nights crosses the mountain between Senaru and Sembalun in either direction. 4 days 3 nights goes Senaru, Senaru rim, Segara Anak lake and hot springs, Sembalun rim, summit and Sembalun.
 - Season: Rinjani is closed to hikers each rainy season. All routes are closed from 1 January to 31 March 2027, so the first trek dates are from 1 April 2027.
-- Booking: web form on each trek page or WhatsApp. Nothing is paid to send a request.
+- Booking: web form on each trek page or WhatsApp. Sending a request is free. Full payment is required to confirm a trek booking, and payment details are sent on WhatsApp.
+
+## Whale shark and Moyo Island from Lombok (4 days 3 nights)
+- Private 4 days 3 nights package from Lombok to Sumbawa by road, ferry and speedboat: Moyo Island by speedboat with two snorkeling stops and a scooter ride to Mata Jitu waterfall, then a whale shark trip in Saleh Bay.
+- Pick-up in Lombok before 10:00 from Kuta, Selong Belanak, Mataram, Senggigi or Bangsal, by appointment. Ferry Kayangan to Poto Tano. Hotel in Sumbawa is chosen and booked by the guest.
+- Price per private group (not per person), IDR: 1 guest 15,700,000; 2 guests 16,200,000; 3 guests 17,100,000; 4 guests 17,900,000; 5 guests 20,600,000; 6 guests 21,600,000; 7 guests 22,600,000; 8 guests 23,600,000; 9 guests 30,400,000; 10 guests 31,400,000. Groups of 9 and 10 use two Moyo speedboats.
+- Included: private transport from Lombok, round-trip ferry tickets, private whale shark boat, Moyo speedboat, local guide, whale shark and Moyo conservation and entrance fees, scooter to Mata Jitu waterfall, snorkeling equipment, life jackets, mineral water, coffee and tea, GoPro underwater photo and video.
+- Not included: hotel (3 nights), breakfast, lunch, dinner, personal expenses, tips and travel insurance.
+- Whale sharks are wild animals, so a sighting cannot be guaranteed.
+- Booking: web form on the tour page or WhatsApp. Sending a request is free. Full payment is required to confirm the booking and payments are non-refundable. Payment details are sent on WhatsApp.
+
